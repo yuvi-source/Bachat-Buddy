@@ -1,4 +1,4 @@
-# BachatBuddy - Rupee Wise, Future Bright
+# BachatBuddy - AI-Powered Personal Finance for Gig Workers
 
 A modern personal finance management application built with Next.js 14, React 18, and TypeScript.
 
@@ -413,4 +413,4 @@ For support, please open an issue in the repository or contact the development t
 
 ---
 
-**BachatBuddy** - Making financial management simple and effective! 🚀
+**BachatBuddy** - AI-powered personal finance app for gig workers. Making financial management simple and effective! 🚀
