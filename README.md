@@ -296,13 +296,6 @@ Contributions are welcome! Feel free to:
 - Suggest features
 - Submit pull requests
 
-## 📞 Support
-
-For issues or questions:
-1. Check QUICKSTART.md for quick solutions
-2. Check SETUP.md for detailed troubleshooting
-3. Check ALL_FIXED.md for known error fixes
-
 ---
 
 **Version**: 2.0.0 (localStorage Edition)  
@@ -406,10 +399,6 @@ BachatBuddy/
 ## License
 
 This project is open source and available under the MIT License.
-
-## Support
-
-For support, please open an issue in the repository or contact the development team.
 
 ---
 
