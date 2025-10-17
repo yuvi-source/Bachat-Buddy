@@ -1,8 +1,0 @@
-{
-  "/budget/page": "app/budget/page.js",
-  "/savings/page": "app/savings/page.js",
-  "/reports/page": "app/reports/page.js",
-  "/insights/page": "app/insights/page.js",
-  "/profile/page": "app/profile/page.js",
-  "/dashboard/page": "app/dashboard/page.js"
-}
