@@ -98,112 +98,34 @@ export default function AICoach() {
         type: 'coach',
         content: `🎯 **Your Savings Goals**\n\n${activeSavings.length > 0 ? goalsList : 'You don\'t have any active savings goals yet.'}\n\n${activeSavings.length > 0 ? `💡 **Tip**: Breaking goals into weekly targets makes them easier to achieve. Would you like me to create a savings plan for any goal?` : '💡 **Ready to start?** Click "Goals & Dreams" in the sidebar to create your first savings goal!'}`,
         timestamp: new Date(),
-        suggestions: activeSavings.length > 0 ? ['Create a weekly savings plan', 'Show festival challenges', 'Tips to save faster'] : ['Create my first goal', 'Show savings tips']
+        suggestions: ['Create a new savings goal', 'How to save faster?', 'Analyze my savings rate']
       };
     }
 
-    if (lowerMsg.includes('spending') || lowerMsg.includes('expense') || lowerMsg.includes('review')) {
-      const categoryTotals = expenses.reduce((acc, e) => {
-        acc[e.category] = (acc[e.category] || 0) + Number(e.amount);
-        return acc;
-      }, {} as Record<string, number>);
-
-      const topCategories = Object.entries(categoryTotals)
-        .sort(([, a], [, b]) => b - a)
-        .slice(0, 5)
-        .map(([cat, amt], i) => {
-          const percent = totalExpenses > 0 ? ((amt / totalExpenses) * 100).toFixed(1) : '0';
-          return `${i + 1}. **${cat}**: ₹${amt.toLocaleString('en-IN')} (${percent}%)`;
-        })
-        .join('\n');
-
+    if (lowerMsg.includes('budget') || lowerMsg.includes('plan')) {
+      const activeBudgets = budgets.map(b => `• **${b.category}**: ₹${b.amount.toLocaleString('en-IN')}`).join('\n');
       return {
         id: Date.now().toString(),
         type: 'coach',
-        content: `📊 **Your Spending Breakdown**\n\n**Total Expenses**: ₹${totalExpenses.toLocaleString('en-IN')}\n**Savings Rate**: ${savingsRate.toFixed(1)}%\n\n**Top Spending Categories**:\n${topCategories || 'No expenses tracked yet.'}\n\n${savingsRate < 20 ? '💡 **Tip**: Try to save at least 20% of your income. Small cuts in top categories can make a big difference!' : '✅ Great job! You\'re saving a healthy portion of your income.'}`,
+        content: `📊 **Budget Overview**\n\nHere are your current monthly budgets:\n\n${activeBudgets || 'You haven\'t set any budgets yet.'}\n\n💡 **Recommendation**: Based on your income of ₹${totalIncome.toLocaleString('en-IN')}, I recommend following the 50/30/20 rule:\n• Needs (50%): ₹${(totalIncome * 0.5).toLocaleString('en-IN')}\n• Wants (30%): ₹${(totalIncome * 0.3).toLocaleString('en-IN')}\n• Savings (20%): ₹${(totalIncome * 0.2).toLocaleString('en-IN')}`,
         timestamp: new Date(),
-        suggestions: ['Where can I cut expenses?', 'Show budget recommendations', 'Compare to last month']
+        suggestions: ['Set up a new budget', 'Explain 50/30/20 rule', 'Analyze my spending vs budget']
       };
     }
 
-    if (lowerMsg.includes('budget')) {
-      const budgetSummary = budgets.map((b, i) => {
-        const spent = expenses
-          .filter(e => e.category === b.category)
-          .reduce((sum, e) => sum + Number(e.amount), 0);
-        const budgetAmount = Number(b.amount);
-        const percent = budgetAmount > 0 ? ((spent / budgetAmount) * 100).toFixed(0) : '0';
-        const status = spent > budgetAmount ? '🔴' : spent > budgetAmount * 0.8 ? '🟡' : '🟢';
-        return `${i + 1}. ${status} **${b.category}**: ₹${spent.toLocaleString('en-IN')} / ₹${budgetAmount.toLocaleString('en-IN')} (${percent}%)`;
-      }).join('\n');
-
-      return {
-        id: Date.now().toString(),
-        type: 'coach',
-        content: `📋 **Budget Overview**\n\n${budgets.length > 0 ? budgetSummary : 'You haven\'t set any budgets yet.'}\n\n${budgets.length > 0 ? '💡 **Legend**:\n🟢 On track | 🟡 Warning (>80%) | 🔴 Over budget' : '💡 **Get started**: Set budgets for your top spending categories to stay in control!'}`,
-        timestamp: new Date(),
-        suggestions: budgets.length > 0 ? ['Adjust my budgets', 'Tips to stay within budget'] : ['Create a budget', 'Show 50-30-20 rule']
-      };
-    }
-
-    if (lowerMsg.includes('income') || lowerMsg.includes('earn')) {
-      return {
-        id: Date.now().toString(),
-        type: 'coach',
-        content: `💼 **Income Insights**\n\n**Total Income This Period**: ₹${totalIncome.toLocaleString('en-IN')}\n\n💡 **Ways to Increase Income**:\n\n1. **Freelancing** - Use platforms like Upwork, Fiverr for side gigs\n2. **Skill Development** - Learn high-demand skills (coding, design, writing)\n3. **Passive Income** - Start a blog, YouTube channel, or online course\n4. **Part-time Consulting** - Share your expertise\n5. **Sell Unused Items** - Declutter and earn\n\n🎯 Even ₹5,000 extra per month = ₹60,000/year in savings!`,
-        timestamp: new Date(),
-        suggestions: ['Show my savings potential', 'Create a side hustle plan', 'Investment tips']
-      };
-    }
-
-    if (lowerMsg.includes('stress') || lowerMsg.includes('worried') || lowerMsg.includes('anxious') || lowerMsg.includes('problem')) {
-      return {
-        id: Date.now().toString(),
-        type: 'coach',
-        content: `💙 **I'm here for you**\n\nMoney stress is real, and you're not alone in feeling this way. Here's what I want you to know:\n\n✨ **You're already doing great** by tracking your finances. Awareness is the first step.\n\n🌱 **Small steps count** - You don't need to fix everything today. One decision at a time.\n\n🛡️ **Build your safety net** - Even ₹100/week adds up to ₹5,200/year. Start small.\n\n💚 **Be kind to yourself** - Financial freedom is a journey, not a destination.\n\nWould you like help creating a realistic plan that feels manageable?`,
-        timestamp: new Date(),
-        suggestions: ['Yes, create a plan', 'Show emergency fund tips', 'Debt reduction strategies']
-      };
-    }
-
-    if (lowerMsg.includes('emergency') || lowerMsg.includes('fund')) {
-      const emergencyFundTarget = totalExpenses * 6; // 6 months of expenses
-      const currentEmergencyFund = savings.find(s => s.name.toLowerCase().includes('emergency'));
-      const progress = currentEmergencyFund ? ((Number(currentEmergencyFund.currentAmount) / emergencyFundTarget) * 100).toFixed(1) : '0';
-
-      return {
-        id: Date.now().toString(),
-        type: 'coach',
-        content: `🛡️ **Emergency Fund Guide**\n\n**Target**: 6 months of expenses = ₹${emergencyFundTarget.toLocaleString('en-IN')}\n**Current**: ${currentEmergencyFund ? `₹${currentEmergencyFund.currentAmount.toLocaleString('en-IN')} (${progress}%)` : '₹0 (0%)'}\n\n💡 **How to Build It**:\n\n1. Start with ₹1,000 as your first goal\n2. Save ₹500/week = ₹2,000/month\n3. Keep it in a savings account (instant access)\n4. Don't touch it unless it's a real emergency\n\n🎯 **What counts as emergency**:\n✅ Medical expenses\n✅ Job loss\n✅ Urgent home/vehicle repairs\n❌ Shopping sales, vacations (those are planned expenses)\n\n${!currentEmergencyFund ? '\n📝 **Action**: Create an "Emergency Fund" goal in Goals & Dreams!' : ''}`,
-        timestamp: new Date(),
-        suggestions: ['Create emergency fund goal', 'Where to keep emergency money?', 'How much is enough?']
-      };
-    }
-
-    if (lowerMsg.includes('festival') || lowerMsg.includes('celebration')) {
-      return {
-        id: Date.now().toString(),
-        type: 'coach',
-        content: `🎉 **Festival Savings Challenges**\n\nI can help you save for upcoming festivals stress-free!\n\n💡 **How it works**:\n1. Go to **Goals & Dreams** in the sidebar\n2. Scroll to **Festival & Seasonal Insights**\n3. Click **"Join Challenge"** on any festival\n4. I'll create a savings goal automatically\n5. Save a little each week until the festival\n\n🎯 **Benefits**:\n✅ No last-minute money stress\n✅ Celebrate without guilt\n✅ Plan ahead for gifts & expenses\n\nCurrent festivals: Diwali, Holi, Christmas, Eid, and more!`,
-        timestamp: new Date(),
-        suggestions: ['Show me festivals', 'Go to Goals & Dreams', 'Weekly saving tips']
-      };
-    }
-
-    // Default helpful response
+    // Default response
     return {
       id: Date.now().toString(),
       type: 'coach',
-      content: `I'm here to help! 😊\n\nI can assist you with:\n\n💰 **Money Management**\n• Safe-to-spend calculations\n• Budget planning\n• Expense analysis\n\n🎯 **Goals & Savings**\n• Creating savings plans\n• Festival preparation\n• Emergency fund building\n\n📊 **Financial Health**\n• Income insights\n• Spending reviews\n• Personalized tips\n\n💙 **Emotional Support**\n• Managing money stress\n• Building confidence\n• Staying motivated\n\nWhat would you like to explore?`,
+      content: `I understand you're asking about "${userMessage}". \n\nTo give you the best advice, could you be a bit more specific? I can help with:\n\n• Analyzing your spending patterns\n• Checking your budget status\n• Tracking savings progress\n• Financial planning advice`,
       timestamp: new Date(),
-      suggestions: ['How much can I safely spend?', 'Review my spending', 'Help me save money', 'I\'m feeling stressed']
+      suggestions: ['Show my financial summary', 'Am I overspending?', 'Tips to save money']
     };
   };
 
-  const handleSendMessage = () => {
+  const handleSendMessage = async () => {
     if (!inputText.trim()) return;
 
-    // Add user message
     const userMessage: Message = {
       id: Date.now().toString(),
       type: 'user',
@@ -215,20 +137,12 @@ export default function AICoach() {
     setInputText('');
     setIsTyping(true);
 
-    // Simulate AI thinking delay
+    // Simulate AI processing time
     setTimeout(() => {
-      const aiResponse = generateAIResponse(inputText);
+      const aiResponse = generateAIResponse(userMessage.content);
       setMessages(prev => [...prev, aiResponse]);
       setIsTyping(false);
-    }, 1000 + Math.random() * 1000); // 1-2 seconds delay
-  };
-
-  const handleSuggestionClick = (suggestion: string) => {
-    setInputText(suggestion);
-    // Auto-send after a tiny delay
-    setTimeout(() => {
-      handleSendMessage();
-    }, 100);
+    }, 1500);
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
@@ -238,41 +152,47 @@ export default function AICoach() {
     }
   };
 
+  const handleSuggestionClick = (suggestion: string) => {
+    setInputText(suggestion);
+    // Optional: automatically send the suggestion
+    // handleSendMessage();
+  };
+
   return (
     <>
-      {/* Floating Button */}
+      {/* Floating Action Button */}
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 right-6 z-50 bg-gradient-to-r from-purple-600 to-pink-600 text-white p-4 rounded-full shadow-2xl hover:shadow-purple-500/50 hover:scale-110 transition-all duration-300 group"
+          className="fixed bottom-6 right-6 z-50 bg-groww-green text-white p-4 rounded-full shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 group"
           aria-label="Open AI Coach"
         >
           <div className="relative">
             <MessageCircle className="w-7 h-7" />
-            <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-400 rounded-full animate-pulse" />
+            <div className="absolute -top-1 -right-1 w-3 h-3 bg-white rounded-full animate-pulse" />
           </div>
-          <div className="absolute bottom-full right-0 mb-2 px-3 py-2 bg-gray-900 text-white text-sm rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-xl">
+          <div className="absolute bottom-full right-0 mb-2 px-3 py-2 bg-groww-dark text-white text-sm rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-xl">
             Chat with AI Coach 💬
-            <div className="absolute top-full right-4 -mt-1 border-4 border-transparent border-t-gray-900" />
+            <div className="absolute top-full right-4 -mt-1 border-4 border-transparent border-t-groww-dark" />
           </div>
         </button>
       )}
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-6 right-6 z-50 w-96 h-[600px] bg-gradient-to-br from-gray-900 via-purple-900/20 to-gray-900 rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-purple-500/30">
+        <div className="fixed bottom-6 right-6 z-50 w-96 h-[600px] bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-gray-200">
           {/* Header */}
-          <div className="bg-gradient-to-r from-purple-600 to-pink-600 p-4 flex items-center justify-between">
+          <div className="bg-groww-green p-4 flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <div className="relative">
                 <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
                   <Sparkles className="w-5 h-5 text-white" />
                 </div>
-                <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-400 rounded-full border-2 border-purple-600" />
+                <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-400 rounded-full border-2 border-groww-green" />
               </div>
               <div>
                 <h3 className="text-white font-bold">AI Financial Coach</h3>
-                <p className="text-purple-100 text-xs">Always here to help 💙</p>
+                <p className="text-green-50 text-xs">Always here to help 💙</p>
               </div>
             </div>
             <button
@@ -285,23 +205,23 @@ export default function AICoach() {
           </div>
 
           {/* Messages Area */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-950/50">
+          <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50">
             {messages.map((message) => (
               <div key={message.id} className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}>
                 <div className={`max-w-[80%] ${message.type === 'user' ? 'order-2' : 'order-1'}`}>
                   {message.type === 'coach' && (
                     <div className="flex items-center space-x-2 mb-2">
-                      <div className="w-6 h-6 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
-                        <Sparkles className="w-3 h-3 text-white" />
+                      <div className="w-6 h-6 bg-groww-green/10 rounded-full flex items-center justify-center">
+                        <Sparkles className="w-3 h-3 text-groww-green" />
                       </div>
-                      <span className="text-xs text-gray-400">AI Coach</span>
+                      <span className="text-xs text-gray-500">AI Coach</span>
                     </div>
                   )}
                   <div
                     className={`rounded-2xl p-4 ${
                       message.type === 'user'
-                        ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white'
-                        : 'bg-gray-800/80 backdrop-blur-sm text-gray-100 border border-purple-500/20'
+                        ? 'bg-groww-green text-white'
+                        : 'bg-white text-groww-dark border border-gray-200 shadow-sm'
                     }`}
                   >
                     <p className="text-sm whitespace-pre-line leading-relaxed">{message.content}</p>
@@ -317,7 +237,7 @@ export default function AICoach() {
                         <button
                           key={idx}
                           onClick={() => handleSuggestionClick(suggestion)}
-                          className="w-full text-left px-3 py-2 bg-gray-800/50 hover:bg-purple-600/30 border border-purple-500/30 hover:border-purple-500/60 rounded-lg text-xs text-gray-300 hover:text-white transition-all duration-200"
+                          className="w-full text-left px-3 py-2 bg-white hover:bg-groww-green/5 border border-gray-200 hover:border-groww-green/30 rounded-lg text-xs text-gray-600 hover:text-groww-green transition-all duration-200"
                         >
                           💡 {suggestion}
                         </button>
@@ -331,11 +251,11 @@ export default function AICoach() {
             {/* Typing Indicator */}
             {isTyping && (
               <div className="flex justify-start">
-                <div className="bg-gray-800/80 backdrop-blur-sm rounded-2xl p-4 border border-purple-500/20">
+                <div className="bg-white rounded-2xl p-4 border border-gray-200 shadow-sm">
                   <div className="flex space-x-2">
-                    <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-                    <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-                    <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                    <div className="w-2 h-2 bg-groww-green rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
+                    <div className="w-2 h-2 bg-groww-green rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
+                    <div className="w-2 h-2 bg-groww-green rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
                   </div>
                 </div>
               </div>
@@ -345,7 +265,7 @@ export default function AICoach() {
           </div>
 
           {/* Input Area */}
-          <div className="p-4 bg-gray-900/80 backdrop-blur-sm border-t border-purple-500/30">
+          <div className="p-4 bg-white border-t border-gray-200">
             <div className="flex space-x-2">
               <input
                 type="text"
@@ -353,18 +273,18 @@ export default function AICoach() {
                 onChange={(e) => setInputText(e.target.value)}
                 onKeyPress={handleKeyPress}
                 placeholder="Ask me anything..."
-                className="flex-1 bg-gray-800/80 text-white placeholder-gray-400 border border-purple-500/30 rounded-xl px-4 py-3 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all"
+                className="flex-1 bg-gray-50 text-groww-dark placeholder-gray-400 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-groww-green focus:ring-2 focus:ring-groww-green/20 transition-all"
               />
               <button
                 onClick={handleSendMessage}
                 disabled={!inputText.trim()}
-                className="bg-gradient-to-r from-purple-600 to-pink-600 text-white p-3 rounded-xl hover:shadow-lg hover:shadow-purple-500/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 disabled:hover:shadow-none"
+                className="bg-groww-green text-white p-3 rounded-xl hover:bg-groww-green/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
                 aria-label="Send message"
               >
                 <Send className="w-5 h-5" />
               </button>
             </div>
-            <p className="text-xs text-gray-500 mt-2 text-center">
+            <p className="text-xs text-gray-400 mt-2 text-center">
               💙 I'm here to support you on your financial journey
             </p>
           </div>

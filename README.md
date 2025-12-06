@@ -1,8 +1,8 @@
-# BachatBuddy - AI-Powered Personal Finance for Gig Workers
+# FinanceTracker - AI-Powered Personal Finance
 
 A modern personal finance management application built with Next.js 14, React 18, and TypeScript.
 
-![BachatBuddy](https://img.shields.io/badge/version-2.0.0-blue)
+![FinanceTracker](https://img.shields.io/badge/version-2.0.0-blue)
 ![Next.js](https://img.shields.io/badge/Next.js-14.2.33-black)
 ![React](https://img.shields.io/badge/React-18.2.0-61dafb)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue)
@@ -302,7 +302,7 @@ Contributions are welcome! Feel free to:
 **Last Updated**: 2024  
 **Built with**: Next.js, React, TypeScript, Tailwind CSS
 
-**🎉 Enjoy managing your finances with BachatBuddy!**
+**🎉 Enjoy managing your finances with FinanceTracker!**
 ````
 2. Select time period (3, 6, or 12 months)
 3. View various charts and analytics
@@ -402,4 +402,4 @@ This project is open source and available under the MIT License.
 
 ---
 
-**BachatBuddy** - AI-powered personal finance app for gig workers. Making financial management simple and effective! 🚀
+**FinanceTracker** - AI-powered personal finance app. Making financial management simple and effective! 🚀

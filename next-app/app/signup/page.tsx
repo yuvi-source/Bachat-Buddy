@@ -62,165 +62,170 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center px-4 py-12 relative overflow-hidden">
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-1/2 -left-1/2 w-full h-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute -bottom-1/2 -right-1/2 w-full h-full bg-gradient-to-tl from-purple-500/20 to-pink-500/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
-      </div>
-
-      <div className="max-w-md w-full relative z-10 animate-slide-in-up">
-        {/* Glass Card */}
-        <div className="glass rounded-3xl shadow-2xl p-8 border border-purple-500/30 backdrop-blur-xl bg-slate-900/50">
-          {/* Header */}
-          <div className="text-center mb-8 animate-fade-in">
-            <div className="flex items-center justify-center mb-4">
-              <div className="bg-gradient-to-r from-purple-600 to-pink-600 p-3 rounded-2xl shadow-lg shadow-purple-500/50 animate-float">
-                <Sparkles className="w-10 h-10 text-white" />
-              </div>
+    <div className="min-h-screen bg-white flex relative overflow-hidden">
+      {/* Left Side - Form */}
+      <div className="w-full lg:w-1/2 flex flex-col justify-center p-8 sm:p-12 lg:p-24 relative z-10">
+        <div className="max-w-md mx-auto w-full">
+          {/* Logo */}
+          <Link href="/" className="inline-flex items-center space-x-2 mb-12 group">
+            <div className="bg-groww-green p-1.5 rounded-lg group-hover:scale-110 transition-transform">
+              <Sparkles className="w-5 h-5 text-white" />
             </div>
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-              BachatBuddy
-            </h1>
-            <p className="text-purple-300 mt-2 font-medium text-lg">Rupee Wise, Future Bright</p>
+            <span className="text-xl font-bold text-groww-dark">Bachat Buddy</span>
+          </Link>
+
+          <div className="mb-10">
+            <h1 className="text-3xl font-bold text-groww-dark mb-3">Create Account</h1>
+            <p className="text-groww-gray">Start your financial journey today.</p>
           </div>
-          
-          {/* Content */}
-          <div>
-            <div className="text-center mb-8 animate-scale-in">
-              <h2 className="text-3xl font-bold text-white mb-2">Create Account</h2>
-              <p className="text-gray-400">Start your financial journey today</p>
-            </div>
-            
-            <form onSubmit={handleSubmit} className="space-y-5">
-              {/* Full Name */}
-              <div className="animate-slide-in-left stagger-1">
-                <label className="block text-sm font-medium text-purple-300 mb-2">
-                  Full Name
-                </label>
-                <div className="relative">
-                  <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                  <input
-                    type="text"
-                    name="name"
-                    className="w-full pl-12 pr-4 py-3.5 bg-slate-800/50 border border-purple-500/30 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all text-white placeholder-gray-500 backdrop-blur-sm"
-                    placeholder="Enter your full name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                  />
+
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div>
+              <label className="block text-sm font-medium text-groww-dark mb-2">
+                Full Name
+              </label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <User className="h-5 w-5 text-gray-400" />
                 </div>
+                <input
+                  type="text"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl text-groww-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-groww-green/20 focus:border-groww-green transition-all bg-gray-50 hover:bg-white"
+                  placeholder="Enter your full name"
+                />
               </div>
-              
-              {/* Email */}
-              <div className="animate-slide-in-left stagger-2">
-                <label className="block text-sm font-medium text-purple-300 mb-2">
-                  Email Address
-                </label>
-                <div className="relative">
-                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                  <input
-                    type="email"
-                    name="email"
-                    className="w-full pl-12 pr-4 py-3.5 bg-slate-800/50 border border-purple-500/30 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all text-white placeholder-gray-500 backdrop-blur-sm"
-                    placeholder="Enter your email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
-              </div>
-              
-              {/* Password */}
-              <div className="animate-slide-in-left stagger-3">
-                <label className="block text-sm font-medium text-purple-300 mb-2">
-                  Password
-                </label>
-                <div className="relative">
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                  <input
-                    type="password"
-                    name="password"
-                    className="w-full pl-12 pr-4 py-3.5 bg-slate-800/50 border border-purple-500/30 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all text-white placeholder-gray-500 backdrop-blur-sm"
-                    placeholder="Create a password (min. 6 characters)"
-                    value={formData.password}
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
-              </div>
-              
-              {/* Confirm Password */}
-              <div className="animate-slide-in-left stagger-4">
-                <label className="block text-sm font-medium text-purple-300 mb-2">
-                  Confirm Password
-                </label>
-                <div className="relative">
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                  <input
-                    type="password"
-                    name="confirmPassword"
-                    className="w-full pl-12 pr-4 py-3.5 bg-slate-800/50 border border-purple-500/30 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all text-white placeholder-gray-500 backdrop-blur-sm"
-                    placeholder="Confirm your password"
-                    value={formData.confirmPassword}
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
-              </div>
-              
-              {/* Error Message */}
-              {error && (
-                <div className="bg-red-500/10 border border-red-500/30 text-red-400 px-4 py-3 rounded-xl text-sm backdrop-blur-sm animate-shake">
-                  {error}
-                </div>
-              )}
-              
-              {/* Submit Button */}
-              <button
-                type="submit"
-                className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 rounded-xl font-semibold hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg shadow-purple-500/50 hover:shadow-xl hover:shadow-purple-500/60 hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 animate-scale-in"
-                disabled={loading}
-              >
-                {loading ? 'Creating Account...' : 'Create Account'}
-              </button>
-            </form>
-            
-            {/* Divider */}
-            <div className="my-8 flex items-center gap-4">
-              <div className="flex-1 h-px bg-gradient-to-r from-transparent via-purple-500/50 to-transparent"></div>
-              <span className="text-sm text-gray-400">Or continue with</span>
-              <div className="flex-1 h-px bg-gradient-to-r from-transparent via-purple-500/50 to-transparent"></div>
             </div>
 
-            {/* Google Sign Up */}
+            <div>
+              <label className="block text-sm font-medium text-groww-dark mb-2">
+                Email Address
+              </label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <Mail className="h-5 w-5 text-gray-400" />
+                </div>
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl text-groww-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-groww-green/20 focus:border-groww-green transition-all bg-gray-50 hover:bg-white"
+                  placeholder="you@example.com"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-groww-dark mb-2">
+                Password
+              </label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <Lock className="h-5 w-5 text-gray-400" />
+                </div>
+                <input
+                  type="password"
+                  name="password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl text-groww-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-groww-green/20 focus:border-groww-green transition-all bg-gray-50 hover:bg-white"
+                  placeholder="Create a password (min. 6 characters)"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-groww-dark mb-2">
+                Confirm Password
+              </label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <Lock className="h-5 w-5 text-gray-400" />
+                </div>
+                <input
+                  type="password"
+                  name="confirmPassword"
+                  value={formData.confirmPassword}
+                  onChange={handleChange}
+                  className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl text-groww-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-groww-green/20 focus:border-groww-green transition-all bg-gray-50 hover:bg-white"
+                  placeholder="Confirm your password"
+                />
+              </div>
+            </div>
+
+            {error && (
+              <div className="bg-red-50 text-red-500 text-sm p-4 rounded-xl flex items-center animate-shake">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                  <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                </svg>
+                {error}
+              </div>
+            )}
+
             <button
-              onClick={() => alert('Google Sign Up would be integrated here')}
-              className="w-full flex items-center justify-center gap-3 py-3.5 px-4 bg-slate-800/50 border border-purple-500/30 rounded-xl hover:bg-slate-800/70 hover:border-purple-500/50 transition-all font-medium text-white backdrop-blur-sm group"
+              type="submit"
+              disabled={loading}
+              className="w-full bg-groww-green text-white py-3.5 rounded-xl font-bold text-lg hover:bg-[#00B88A] transition-all shadow-lg shadow-groww-green/20 hover:shadow-groww-green/30 transform hover:-translate-y-0.5 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center"
             >
-              <svg width="20" height="20" viewBox="0 0 18 18">
-                <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"/>
-                <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/>
-                <path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707 0-.593.102-1.17.282-1.709V4.958H.957C.347 6.173 0 7.548 0 9c0 1.452.348 2.827.957 4.042l3.007-2.335z"/>
-                <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"/>
-              </svg>
-              <span className="group-hover:text-purple-300 transition-colors">Sign up with Google</span>
+              {loading ? (
+                <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              ) : (
+                'Create Account'
+              )}
             </button>
-            
-            {/* Footer Links */}
-            <p className="text-center text-gray-400 mt-8">
+          </form>
+
+          <div className="mt-8 text-center">
+            <p className="text-groww-gray">
               Already have an account?{' '}
-              <Link href="/login" className="text-purple-400 hover:text-pink-400 font-semibold transition-colors">
+              <Link href="/login" className="text-groww-green font-semibold hover:underline">
                 Sign in
               </Link>
             </p>
-            
-            <p className="text-center text-xs text-gray-500 mt-4">
-              By creating an account, you agree to our{' '}
-              <a href="#" className="text-purple-400 hover:text-purple-300 hover:underline transition-colors">Terms of Service</a>
-              {' '}and{' '}
-              <a href="#" className="text-purple-400 hover:text-purple-300 hover:underline transition-colors">Privacy Policy</a>
-            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Right Side - Image/Pattern */}
+      <div className="hidden lg:block lg:w-1/2 bg-groww-light relative overflow-hidden">
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1553729459-efe14ef6055d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80')] bg-cover bg-center opacity-10 mix-blend-overlay"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-groww-green/5 to-groww-blue/5"></div>
+        
+        <div className="absolute inset-0 flex items-center justify-center p-12">
+          <div className="max-w-lg text-center space-y-8">
+            <div className="bg-white p-8 rounded-3xl shadow-2xl shadow-groww-green/10 transform -rotate-3 hover:rotate-0 transition-all duration-500">
+              <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-groww-light rounded-full flex items-center justify-center">
+                    <Sparkles className="w-5 h-5 text-groww-green" />
+                  </div>
+                  <div className="text-left">
+                    <p className="text-sm font-bold text-groww-dark">Investment Growth</p>
+                    <p className="text-xs text-groww-gray">Yearly Return</p>
+                  </div>
+                </div>
+                <span className="text-groww-green font-bold">+18.5%</span>
+              </div>
+              <div className="flex items-end space-x-2 h-24">
+                <div className="w-1/5 bg-groww-light rounded-t-lg h-[40%]"></div>
+                <div className="w-1/5 bg-groww-light rounded-t-lg h-[60%]"></div>
+                <div className="w-1/5 bg-groww-light rounded-t-lg h-[50%]"></div>
+                <div className="w-1/5 bg-groww-light rounded-t-lg h-[80%]"></div>
+                <div className="w-1/5 bg-groww-green rounded-t-lg h-[100%]"></div>
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <h2 className="text-3xl font-bold text-groww-dark">
+                Invest in your future today
+              </h2>
+              <p className="text-groww-gray text-lg">
+                Create an account and start your journey towards financial freedom with Bachat Buddy.
+              </p>
+            </div>
           </div>
         </div>
       </div>

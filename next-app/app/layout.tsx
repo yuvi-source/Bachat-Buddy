@@ -6,8 +6,8 @@ import { InsightsProvider } from '@/lib/context/InsightsContext';
 import ConditionalAICoach from '@/components/ConditionalAICoach';
 
 export const metadata: Metadata = {
-  title: 'BachatBuddy - Rupee Wise, Future Bright',
-  description: 'Personal finance management app to track expenses, income, budgets, and savings goals',
+  title: 'Bachat Buddy - Smart Money Management',
+  description: 'Your personal finance companion to track expenses, income, budgets, and savings goals',
 };
 
 export default function RootLayout({

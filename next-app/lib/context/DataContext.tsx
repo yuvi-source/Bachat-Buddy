@@ -75,244 +75,194 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [user])
 
-  const loadUserData = () => {
+  const loadUserData = async () => {
     if (!user) return
 
     try {
-      const txnData = localStorage.getItem(`transactions_${user.id}`)
-      if (txnData) {
-        setTransactions(JSON.parse(txnData))
-      } else {
-        // Generate sample data for new users
-        generateSampleData()
+      const [txnRes, budgetRes, savingRes] = await Promise.all([
+        fetch('/api/transactions'),
+        fetch('/api/budgets'),
+        fetch('/api/savings')
+      ]);
+
+      if (txnRes.ok) {
+        const data = await txnRes.json();
+        setTransactions(data);
+      }
+      
+      if (budgetRes.ok) {
+        const data = await budgetRes.json();
+        setBudgets(data);
       }
 
-      const budgetData = localStorage.getItem(`budgets_${user.id}`)
-      if (budgetData) {
-        setBudgets(JSON.parse(budgetData))
-      } else {
-        generateSampleBudgets()
+      if (savingRes.ok) {
+        const data = await savingRes.json();
+        setSavings(data);
       }
 
-      const savingsData = localStorage.getItem(`savings_${user.id}`)
-      if (savingsData) {
-        setSavings(JSON.parse(savingsData))
-      } else {
-        generateSampleSavings()
-      }
     } catch (error) {
       console.error('Error loading data:', error)
-    }
-  }
-
-  const generateSampleData = () => {
-    const today = new Date()
-    const sampleTransactions: Transaction[] = [
-      {
-        id: '1',
-        type: 'income',
-        description: 'Monthly Salary',
-        amount: 50000,
-        category: 'Salary',
-        date: new Date(today.getFullYear(), today.getMonth(), 1).toISOString().split('T')[0],
-        userId: user?.id
-      },
-      {
-        id: '2',
-        type: 'expense',
-        description: 'Grocery Shopping',
-        amount: 3500,
-        category: 'Groceries',
-        date: new Date(today.getFullYear(), today.getMonth(), 5).toISOString().split('T')[0],
-        userId: user?.id
-      },
-      {
-        id: '3',
-        type: 'expense',
-        description: 'Electricity Bill',
-        amount: 1200,
-        category: 'Utilities',
-        date: new Date(today.getFullYear(), today.getMonth(), 10).toISOString().split('T')[0],
-        userId: user?.id
-      },
-      {
-        id: '4',
-        type: 'expense',
-        description: 'Internet Bill',
-        amount: 800,
-        category: 'Utilities',
-        date: new Date(today.getFullYear(), today.getMonth(), 8).toISOString().split('T')[0],
-        userId: user?.id
-      },
-      {
-        id: '5',
-        type: 'income',
-        description: 'Freelance Project',
-        amount: 15000,
-        category: 'Freelance',
-        date: new Date(today.getFullYear(), today.getMonth(), 15).toISOString().split('T')[0],
-        userId: user?.id
-      }
-    ]
-    
-    setTransactions(sampleTransactions)
-    if (user) {
-      localStorage.setItem(`transactions_${user.id}`, JSON.stringify(sampleTransactions))
-    }
-  }
-
-  const generateSampleBudgets = () => {
-    const sampleBudgets: Budget[] = [
-      {
-        id: '1',
-        category: 'Groceries',
-        amount: 8000,
-        period: 'monthly',
-        spent: 3500,
-        userId: user?.id
-      },
-      {
-        id: '2',
-        category: 'Utilities',
-        amount: 3000,
-        period: 'monthly',
-        spent: 2000,
-        userId: user?.id
-      },
-      {
-        id: '3',
-        category: 'Entertainment',
-        amount: 5000,
-        period: 'monthly',
-        spent: 0,
-        userId: user?.id
-      }
-    ]
-    
-    setBudgets(sampleBudgets)
-    if (user) {
-      localStorage.setItem(`budgets_${user.id}`, JSON.stringify(sampleBudgets))
-    }
-  }
-
-  const generateSampleSavings = () => {
-    const sampleSavings: Saving[] = [
-      {
-        id: '1',
-        name: 'Emergency Fund',
-        targetAmount: 100000,
-        currentAmount: 25000,
-        targetDate: new Date(new Date().getFullYear() + 1, 11, 31).toISOString().split('T')[0],
-        description: 'Build emergency fund',
-        userId: user?.id
-      },
-      {
-        id: '2',
-        name: 'Vacation',
-        targetAmount: 50000,
-        currentAmount: 10000,
-        targetDate: new Date(new Date().getFullYear(), 11, 31).toISOString().split('T')[0],
-        description: 'Family vacation to Goa',
-        userId: user?.id
-      }
-    ]
-    
-    setSavings(sampleSavings)
-    if (user) {
-      localStorage.setItem(`savings_${user.id}`, JSON.stringify(sampleSavings))
     }
   }
 
   const addTransaction = async (transaction: Omit<Transaction, 'id' | 'userId'>) => {
     if (!user) return
 
-    const newTransaction: Transaction = {
-      ...transaction,
-      id: Date.now().toString(),
-      userId: user.id
-    }
+    try {
+      const res = await fetch('/api/transactions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(transaction),
+      });
 
-    const updated = [newTransaction, ...transactions]
-    setTransactions(updated)
-    localStorage.setItem(`transactions_${user.id}`, JSON.stringify(updated))
+      if (res.ok) {
+        const newTransaction = await res.json();
+        setTransactions(prev => [newTransaction, ...prev]);
+      }
+    } catch (error) {
+      console.error('Error adding transaction:', error);
+    }
   }
 
   const updateTransaction = async (id: string, updates: Partial<Transaction>) => {
-    const updated = transactions.map(t => t.id === id ? { ...t, ...updates } : t)
-    setTransactions(updated)
-    if (user) localStorage.setItem(`transactions_${user.id}`, JSON.stringify(updated))
+    try {
+      const res = await fetch(`/api/transactions/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updates),
+      });
+
+      if (res.ok) {
+        const updatedTransaction = await res.json();
+        setTransactions(prev => prev.map(t => t.id === id ? updatedTransaction : t));
+      }
+    } catch (error) {
+      console.error('Error updating transaction:', error);
+    }
   }
 
   const deleteTransaction = async (id: string) => {
-    const updated = transactions.filter(t => t.id !== id)
-    setTransactions(updated)
-    if (user) localStorage.setItem(`transactions_${user.id}`, JSON.stringify(updated))
+    try {
+      const res = await fetch(`/api/transactions/${id}`, {
+        method: 'DELETE',
+      });
+
+      if (res.ok) {
+        setTransactions(prev => prev.filter(t => t.id !== id));
+      }
+    } catch (error) {
+      console.error('Error deleting transaction:', error);
+    }
   }
 
   const addBudget = async (budget: Omit<Budget, 'id' | 'userId'>) => {
     if (!user) return
 
-    const newBudget: Budget = {
-      ...budget,
-      id: Date.now().toString(),
-      userId: user.id,
-      spent: 0
-    }
+    try {
+      const res = await fetch('/api/budgets', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(budget),
+      });
 
-    const updated = [...budgets, newBudget]
-    setBudgets(updated)
-    localStorage.setItem(`budgets_${user.id}`, JSON.stringify(updated))
+      if (res.ok) {
+        const newBudget = await res.json();
+        setBudgets(prev => [...prev, newBudget]);
+      }
+    } catch (error) {
+      console.error('Error adding budget:', error);
+    }
   }
 
   const updateBudget = async (id: string, updates: Partial<Budget>) => {
-    const updated = budgets.map(b => b.id === id ? { ...b, ...updates } : b)
-    setBudgets(updated)
-    if (user) localStorage.setItem(`budgets_${user.id}`, JSON.stringify(updated))
+    try {
+      const res = await fetch(`/api/budgets/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updates),
+      });
+
+      if (res.ok) {
+        const updatedBudget = await res.json();
+        setBudgets(prev => prev.map(b => b.id === id ? updatedBudget : b));
+      }
+    } catch (error) {
+      console.error('Error updating budget:', error);
+    }
   }
 
   const deleteBudget = async (id: string) => {
-    const updated = budgets.filter(b => b.id !== id)
-    setBudgets(updated)
-    if (user) localStorage.setItem(`budgets_${user.id}`, JSON.stringify(updated))
+    try {
+      const res = await fetch(`/api/budgets/${id}`, {
+        method: 'DELETE',
+      });
+
+      if (res.ok) {
+        setBudgets(prev => prev.filter(b => b.id !== id));
+      }
+    } catch (error) {
+      console.error('Error deleting budget:', error);
+    }
   }
 
   const addSaving = async (saving: Omit<Saving, 'id' | 'userId'>) => {
     if (!user) return
 
-    const newSaving: Saving = {
-      ...saving,
-      id: Date.now().toString(),
-      userId: user.id,
-      currentAmount: 0
-    }
+    try {
+      const res = await fetch('/api/savings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(saving),
+      });
 
-    const updated = [...savings, newSaving]
-    setSavings(updated)
-    localStorage.setItem(`savings_${user.id}`, JSON.stringify(updated))
+      if (res.ok) {
+        const newSaving = await res.json();
+        setSavings(prev => [...prev, newSaving]);
+      }
+    } catch (error) {
+      console.error('Error adding saving:', error);
+    }
   }
 
   const updateSaving = async (id: string, updates: Partial<Saving>) => {
-    const updated = savings.map(s => s.id === id ? { ...s, ...updates } : s)
-    setSavings(updated)
-    if (user) localStorage.setItem(`savings_${user.id}`, JSON.stringify(updated))
+    try {
+      const res = await fetch(`/api/savings/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updates),
+      });
+
+      if (res.ok) {
+        const updatedSaving = await res.json();
+        setSavings(prev => prev.map(s => s.id === id ? updatedSaving : s));
+      }
+    } catch (error) {
+      console.error('Error updating saving:', error);
+    }
   }
 
   const deleteSaving = async (id: string) => {
-    const updated = savings.filter(s => s.id !== id)
-    setSavings(updated)
-    if (user) localStorage.setItem(`savings_${user.id}`, JSON.stringify(updated))
+    try {
+      const res = await fetch(`/api/savings/${id}`, {
+        method: 'DELETE',
+      });
+
+      if (res.ok) {
+        setSavings(prev => prev.filter(s => s.id !== id));
+      }
+    } catch (error) {
+      console.error('Error deleting saving:', error);
+    }
   }
 
   const addToSaving = async (id: string, amount: number) => {
-    const updated = savings.map(s => {
-      if (s.id === id) {
-        const currentAmount = Number(s.currentAmount) || 0
-        return { ...s, currentAmount: currentAmount + amount }
-      }
-      return s
-    })
-    setSavings(updated)
-    if (user) localStorage.setItem(`savings_${user.id}`, JSON.stringify(updated))
+    const saving = savings.find(s => s.id === id);
+    if (!saving) return;
+
+    const currentAmount = Number(saving.currentAmount) || 0;
+    const newAmount = currentAmount + amount;
+
+    await updateSaving(id, { currentAmount: newAmount });
   }
 
   return (

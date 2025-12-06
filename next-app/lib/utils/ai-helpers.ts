@@ -1,5 +1,5 @@
 /**
- * AI Helpers - Core agentic AI logic for BachatBuddy
+ * AI Helpers - Core agentic AI logic for FinanceTracker
  * Provides intelligent financial insights and predictions
  */
 

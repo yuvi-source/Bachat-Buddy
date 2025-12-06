@@ -50,36 +50,36 @@ export default function Sidebar() {
       {/* Mobile Menu Button */}
       <button
         onClick={toggleSidebar}
-        className="fixed top-4 left-4 z-50 lg:hidden glass p-2 rounded-lg shadow-lg border border-purple-500/30 hover:border-purple-500/60 transition-all"
+        className="fixed top-4 left-4 z-50 lg:hidden bg-white p-2 rounded-lg shadow-md border border-gray-200 text-groww-dark"
       >
-        <Menu className="w-6 h-6 text-purple-300" />
+        <Menu className="w-6 h-6" />
       </button>
 
       {/* Sidebar */}
       <aside
-        className={`fixed top-0 left-0 h-full w-64 glass border-r border-purple-500/20 flex flex-col z-40 transform transition-all duration-500 ease-out ${
+        className={`fixed top-0 left-0 h-full w-64 bg-white border-r border-gray-200 flex flex-col z-40 transform transition-all duration-300 ease-out ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        } lg:translate-x-0 animate-slide-in-left`}
+        } lg:translate-x-0`}
       >
         {/* Logo */}
-        <div className="p-6 border-b border-purple-500/20">
+        <div className="p-6 border-b border-gray-100">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 animate-scale-in">
-              <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center animate-pulse-glow">
-                <Sparkles className="w-6 h-6 text-white" />
+            <div className="flex items-center gap-2">
+              <div className="bg-groww-green p-1.5 rounded-lg">
+                <Sparkles className="w-5 h-5 text-white" />
               </div>
-              <h1 className="text-2xl font-bold gradient-text">
-                BachatBuddy
+              <h1 className="text-xl font-bold text-groww-dark">
+                Bachat Buddy
               </h1>
             </div>
-            <button onClick={toggleSidebar} className="lg:hidden text-gray-400 hover:text-purple-400 transition-colors">
+            <button onClick={toggleSidebar} className="lg:hidden text-gray-400 hover:text-groww-dark transition-colors">
               <X className="w-6 h-6" />
             </button>
           </div>
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
+        <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
           {menuItems.map((item, index) => {
             const Icon = item.icon
             const isActive = pathname === item.path
@@ -89,45 +89,44 @@ export default function Sidebar() {
                 key={item.path}
                 href={item.path}
                 onClick={() => setSidebarOpen(false)}
-                className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-300 relative group animate-fade-in stagger-${index + 1} ${
+                className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 group ${
                   isActive
-                    ? item.highlight
-                      ? 'bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 text-white shadow-lg shadow-purple-500/50 animate-gradient-shift'
-                      : 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg shadow-purple-500/30'
-                    : item.highlight
-                    ? 'text-purple-300 hover:bg-purple-900/30 font-semibold hover:shadow-lg hover:shadow-purple-500/20'
-                    : 'text-gray-300 hover:bg-gray-800/50 hover:text-purple-300'
+                    ? 'bg-groww-green/10 text-groww-green font-semibold'
+                    : 'text-groww-gray hover:bg-gray-50 hover:text-groww-dark'
                 }`}
               >
-                <Icon className={`w-5 h-5 transition-transform group-hover:scale-110 ${isActive ? 'animate-float' : ''}`} />
-                <span className="font-medium">{item.label}</span>
-                {!isActive && (
-                  <div className="absolute inset-0 rounded-lg bg-gradient-to-r from-purple-600/0 via-pink-600/0 to-purple-600/0 group-hover:from-purple-600/10 group-hover:via-pink-600/10 group-hover:to-purple-600/10 transition-all duration-300"></div>
+                <Icon className={`w-5 h-5 ${isActive ? 'text-groww-green' : 'text-gray-400 group-hover:text-groww-dark'}`} />
+                <span>{item.label}</span>
+                {item.highlight && !isActive && (
+                  <span className="ml-auto w-2 h-2 rounded-full bg-groww-green"></span>
                 )}
               </Link>
             )
           })}
         </nav>
 
-        {/* User Info & Logout */}
-        <div className="p-4 border-t border-purple-500/20">
-          <div className="flex items-center gap-3 px-4 py-3 mb-2 glass-light rounded-lg animate-scale-in">
-            <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-full flex items-center justify-center text-white font-semibold shadow-lg shadow-purple-500/30">
-              {user?.name?.charAt(0).toUpperCase() || 'U'}
+        {/* User Profile & Logout */}
+        <div className="p-4 border-t border-gray-100 bg-gray-50/50">
+          <div className="flex items-center gap-3 mb-4 px-2">
+            <div className="w-10 h-10 bg-groww-light rounded-full flex items-center justify-center text-groww-green font-bold border border-groww-green/20">
+              {user?.name ? user.name[0].toUpperCase() : 'U'}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-gray-100 truncate">
+              <p className="text-sm font-semibold text-groww-dark truncate">
                 {user?.name || 'User'}
               </p>
-              <p className="text-xs text-gray-400 truncate">{user?.email || ''}</p>
+              <p className="text-xs text-gray-500 truncate">
+                {user?.email || 'user@example.com'}
+              </p>
             </div>
           </div>
+          
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-red-900/30 hover:text-red-300 rounded-lg transition-all duration-300 group"
+            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-gray-200 text-gray-600 hover:bg-red-50 hover:text-red-600 hover:border-red-200 transition-all text-sm font-medium"
           >
-            <LogOut className="w-5 h-5 group-hover:scale-110 transition-transform" />
-            <span className="font-medium">Logout</span>
+            <LogOut className="w-4 h-4" />
+            <span>Sign Out</span>
           </button>
         </div>
       </aside>
@@ -135,9 +134,9 @@ export default function Sidebar() {
       {/* Overlay for mobile */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/80 backdrop-blur-sm z-30 lg:hidden animate-fade-in"
-          onClick={toggleSidebar}
-        ></div>
+          className="fixed inset-0 bg-black/20 backdrop-blur-sm z-30 lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
       )}
     </>
   )
